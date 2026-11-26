@@ -1,4 +1,4 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(partner-services|impressum|datenschutz)/?$ /index.html [L]
+  RewriteRule ^(partner-services|impressum|datenschutz|partner-shop(?:/[A-Za-z0-9_-]+)?)/?$ /index.html [L]
 </IfModule>

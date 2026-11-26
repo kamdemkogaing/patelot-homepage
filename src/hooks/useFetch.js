@@ -1,9 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const useFetch = (url, options = {}) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const optionsKey = JSON.stringify(options);
+  const optionsRef = useRef(options);
+
+  // Keep the original options for fetch while comparing their serialized values.
+  useEffect(() => {
+    optionsRef.current = options;
+  });
 
   useEffect(() => {
     if (!url) return;
@@ -12,7 +19,7 @@ const useFetch = (url, options = {}) => {
       setLoading(true);
       setError(null);
       try {
-        const response = await fetch(url, options);
+        const response = await fetch(url, optionsRef.current);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -26,7 +33,7 @@ const useFetch = (url, options = {}) => {
     };
 
     fetchData();
-  }, [url, JSON.stringify(options)]); // Simple dependency, but note: options should be stable
+  }, [url, optionsKey]);
 
   return { data, loading, error };
 };

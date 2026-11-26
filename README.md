@@ -38,6 +38,90 @@ und zu ergänzen; dabei ist auch der WhatsApp-Kontakt zu berücksichtigen.
 Auch die Preisangaben und insbesondere die zutreffenden
 Umsatzsteuerhinweise müssen vor Veröffentlichung geprüft werden.
 
+## Partner Marketplace (lokaler Prototyp)
+
+Nach `npm install` und `npm run dev` ist der Katalog unter
+`http://localhost:5173/partner-shop` erreichbar. Er enthält ausschließlich
+fiktive Produkte, Hersteller, Bilder und Preise. Die Detailansichten sind über
+`/partner-shop/<produkt-id>` erreichbar. Suche, Filter und Sortierung gelten
+für die jeweils gewählte Sprache; beim Sprachwechsel werden Filter zurückgesetzt.
+Anfragen öffnen lediglich einen E-Mail-Entwurf. Bestellungen, Zahlung,
+Dropshipping-Abwicklung und ein Admin-Bereich sind nicht implementiert.
+Affiliate-Buttons bleiben ohne gültiges Produktziel deaktiviert.
+
+Mit `npm run sync:demo` lässt sich der fiktive Katalog neu erzeugen;
+`npm run test:marketplace` prüft Import und Preisberechnung. Das Skript
+veröffentlicht erst nach erfolgreicher Prüfung aller Feeds einen Snapshot
+mit JSON-Dateien für DE, EN und FR und ersetzt dann das Manifest. Fehlerhafte
+Datensätze werden ohne Rohdaten protokolliert; beim Fehler bleibt das bisherige
+Manifest erhalten. Alte Snapshots werden nicht automatisch gelöscht.
+
+### Vorbereitung echter Feeds – noch nicht aktiviert
+
+Es wurden keine echten Feeds konfiguriert oder abgerufen. Erst nach
+schriftlicher Freigabe und Prüfung der Partnerbedingungen kann eine
+Serverkonfiguration als JSON **außerhalb des Projektverzeichnisses und
+außerhalb aller öffentlich erreichbaren Verzeichnisse** angelegt werden.
+Sie darf nicht eingecheckt oder in `public`, `src`, den Build oder Logs
+kopiert werden. Der Abruf erfordert explizit `PRODUCT_FEEDS_APPROVED=1`
+und einen absoluten Pfad in `PRODUCT_FEED_CONFIG`; ohne beides bricht das
+Skript vor jedem Abruf ab. Feed-URLs und Zugangsdaten nicht an das Frontend
+oder an Dritte weitergeben.
+
+Die Konfiguration enthält `partners` als Array. Jeder Partner benötigt eine
+eindeutige `id` (kleine ASCII-Buchstaben, Ziffern, `-`, `_`), numerische
+`markupPercent` und `vatPercent`, `specFields` und je einen Feed unter
+`feeds.de`, `feeds.en`, `feeds.fr`. Pro Feed werden `format` (`csv` oder
+`json`), `url` und `allowedHosts` (exakte HTTPS-Hostnamen) angegeben;
+CSV unterstützt `delimiter` mit Komma, Semikolon oder Tab. Redirects sind
+nicht erlaubt. `fieldMap` ordnet interne Feldnamen den jeweiligen
+Feed-Spalten zu; `defaults` kann fehlende Felder pro Feed bereitstellen.
+JSON muss ein Array von Datensätzen sein. Das tatsächliche Shopware-Schema,
+seine Feldzuordnung und Freigaben müssen noch geprüft werden.
+
+Interne Felder sind `sku`, `name`, `manufacturer`, `category`,
+`subcategory`, `description`, `image`, `availability` (`available`,
+`unavailable`, `unknown`), `models` (Array oder `|`-getrennt:
+`affiliate`, `reseller`, `dropshipping`, `inquiry`), `url`, `specs`,
+`purchaseNet`, `markupPercent` und `vatPercent`. `specs` ist ein Objekt
+oder eine JSON-kodierte Zeichenkette; nur die in `specFields` ausdrücklich
+freigegebenen Eigenschaften werden exportiert. Die Freigabeliste kann auch
+pro Sprache als Objekt mit `de`, `en`, `fr` angegeben werden. Kaufpreis
+und Prozentwerte können je Produkt vorliegen; die partnerweiten Prozentsätze
+sind der Ersatz für fehlende Produktwerte. Dezimalzeichen folgen der
+Feed-Sprache; JSON-Zahlen werden ebenfalls unterstützt.
+
+Die Berechnung rundet zunächst den Nettoverkaufspreis und danach den
+Bruttopreis auf Cent. Einkaufspreis und Handelsspanne bleiben serverseitig;
+ins öffentliche JSON gelangt nur der berechnete Bruttoverkaufspreis.
+Keine URL, Beschreibung oder technischen Angaben mit vertraulichen Inhalten
+freigeben. Optionales `affiliateParams` enthält ausschließlich ausdrücklich
+freigegebene, öffentlich sichtbare Parameter; ohne Konfiguration werden keine
+hinzugefügt. Bilder und Produktziele dürfen nur nach Prüfung veröffentlicht
+werden; externe Bilder verursachen Browseranfragen an Dritte.
+
+Für einen späteren stündlichen Lauf kann der Befehl
+`node scripts/sync-products.mjs` in einem **separat eingerichteten** Scheduler
+alle 60 Minuten aufgerufen werden. Derzeit ist kein Scheduler aktiv.
+`PRODUCT_OUTPUT_DIR` kann das Snapshot-Verzeichnis festlegen. Dieses muss
+vom Webserver als `/products` bereitgestellt werden; insbesondere dürfen
+Konfiguration und Rohfeeds nicht dort liegen. Das bestehende SFTP-Deployment
+löscht seinen Zielordner vollständig: Ein produktiver, dauerhaft beschreibbarer
+Snapshot-Speicher und seine Bereitstellung müssen daher vor einer Aktivierung
+separat geplant und getestet werden. Die bestehende Deployment-Integration
+wurde nicht geändert.
+
+Ein späterer Admin-Bereich benötigt ein eigenes serverseitiges Backend mit
+Authentifizierung, Autorisierung, geschützter Speicherung und Auditierung.
+Der Prototyp stellt dafür weder öffentliche Admin-Endpunkte noch eine
+Sicherheitszusage bereit. Vor Veröffentlichung sind Rechtstexte,
+Werbekennzeichnung, Steuersätze und Datenschutz rechtlich zu prüfen.
+
+Für Direktaufruf und Refresh von `/partner-shop` und den Produktdetailseiten
+ist die entsprechende Ergänzung in `public/.htaccess` vorgesehen. Die
+Servervoraussetzungen und der Hinweis zum Zusammenführen einer bestehenden
+`.htaccess` gelten wie für `/partner-services`.
+
 Für den direkten Aufruf und Refresh von `/partner-services` muss der
 Produktions-Webserver unbekannte App-Pfade auf `index.html` zurückleiten.
 Für Apache enthält `public/.htaccess` eine auf `/partner-services`, `/impressum`

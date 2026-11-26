@@ -1,0 +1,206 @@
+[
+  {
+    "id": "demo-partner--REVNTy0xMDA",
+    "sku": "DEMO-100",
+    "partnerId": "demo-partner",
+    "name": "Kreativ LumenPrint 1",
+    "manufacturer": "LumenPrint",
+    "category": "Drucksysteme",
+    "subcategory": "Desktop",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "available",
+    "models": [
+      "affiliate",
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 35557,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDE",
+    "sku": "DEMO-101",
+    "partnerId": "demo-partner",
+    "name": "Kreativ LumenPrint 2",
+    "manufacturer": "LumenPrint",
+    "category": "Drucksysteme",
+    "subcategory": "Professionell",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "available",
+    "models": [
+      "reseller",
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 85537,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDI",
+    "sku": "DEMO-102",
+    "partnerId": "demo-partner",
+    "name": "Kreativ NordForm 3",
+    "manufacturer": "NordForm",
+    "category": "Drucksysteme",
+    "subcategory": "Desktop",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "unknown",
+    "models": [
+      "affiliate"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 46981,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDM",
+    "sku": "DEMO-103",
+    "partnerId": "demo-partner",
+    "name": "Kreativ NordForm 4",
+    "manufacturer": "NordForm",
+    "category": "Zubehör",
+    "subcategory": "Werkzeuge",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "available",
+    "models": [
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 5569,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDQ",
+    "sku": "DEMO-104",
+    "partnerId": "demo-partner",
+    "name": "Kreativ StudioMoss 5",
+    "manufacturer": "StudioMoss",
+    "category": "Zubehör",
+    "subcategory": "Materialien",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "available",
+    "models": [
+      "affiliate",
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 2713,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDU",
+    "sku": "DEMO-105",
+    "partnerId": "demo-partner",
+    "name": "Kreativ StudioMoss 6",
+    "manufacturer": "StudioMoss",
+    "category": "Zubehör",
+    "subcategory": "Materialien",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "unavailable",
+    "models": [
+      "dropshipping",
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 4141,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDY",
+    "sku": "DEMO-106",
+    "partnerId": "demo-partner",
+    "name": "Kreativ LumenPrint 7",
+    "manufacturer": "LumenPrint",
+    "category": "Drucksysteme",
+    "subcategory": "Professionell",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "available",
+    "models": [
+      "reseller",
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 114097,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDc",
+    "sku": "DEMO-107",
+    "partnerId": "demo-partner",
+    "name": "Kreativ NordForm 8",
+    "manufacturer": "NordForm",
+    "category": "Zubehör",
+    "subcategory": "Werkzeuge",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "available",
+    "models": [
+      "affiliate",
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 6997,
+    "currency": "EUR"
+  },
+  {
+    "id": "demo-partner--REVNTy0xMDg",
+    "sku": "DEMO-108",
+    "partnerId": "demo-partner",
+    "name": "Kreativ StudioMoss 9",
+    "manufacturer": "StudioMoss",
+    "category": "Drucksysteme",
+    "subcategory": "Desktop",
+    "description": "Fiktives Produkt für die lokale Marketplace-Demonstration. Keine tatsächliche Bestellung möglich.",
+    "image": "/products/demo-product.svg",
+    "availability": "available",
+    "models": [
+      "inquiry"
+    ],
+    "url": null,
+    "specs": {
+      "Einsatz": "Demonstration",
+      "Modell": "Testserie"
+    },
+    "grossCents": 28417,
+    "currency": "EUR"
+  }
+]
